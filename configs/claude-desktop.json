@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vortexnode": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://vortexnode.dev/api/mcp"]
+    }
+  }
+}

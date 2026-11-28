@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "vortexnode": { "url": "https://vortexnode.dev/api/mcp" }
+  }
+}
