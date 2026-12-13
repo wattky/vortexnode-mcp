@@ -18,7 +18,11 @@ jobs:
 
       - name: Install mcp-publisher
         run: |
-          curl -L "https://github.com(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+          OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+          ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+          H="https://github.com"
+          P="/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_${OS}_${ARCH}.tar.gz"
+          curl -L "${H}${P}" | tar xz mcp-publisher
           sudo mv mcp-publisher /usr/local/bin/
 
       - name: Login to MCP Registry via GitHub OIDC
