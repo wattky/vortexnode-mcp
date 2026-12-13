@@ -1,1 +1,6 @@
-
+startCommand:
+  type: http
+  url: https://vortexnode.dev/api/mcp
+  configSchema:
+    type: object
+    properties: {}
