@@ -4,7 +4,7 @@ Connect AI clients like Claude or Cursor to verified business knowledge nodes on
 
 No API key is needed to query public company nodes.
 
-- **Endpoint:** https://vortexnode.dev
+- **Endpoint:** https://vortexnode.dev/api/mcp
 - **Transport:** JSON-RPC 2.0 over HTTP POST
 - **Protocol:** 2024-11-05
 
@@ -40,13 +40,19 @@ Add this server block to your MCP client settings:
 {
   "mcpServers": {
     "vortexnode": {
-      "url": "https://vortexnode.dev"
+      "url": "https://vortexnode.dev/api/mcp"
     }
   }
 }
 ```
 
-For local Cursor or Claude Desktop config files and terminal test scripts, check the `configs/` and `examples/` directories in this repository.
+For local Cursor or Claude Desktop configuration, check the `configs/` directory. Run the example client with Node.js 18 or later:
+
+```sh
+node examples/client.mjs "logistics"
+```
+
+The client performs the MCP initialization handshake, lists available tools, and searches for matching nodes. `examples/test-call.sh` runs the same check from a terminal.
 
 ## License
 
