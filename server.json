@@ -1,0 +1,18 @@
+{
+  "$schema": "https://modelcontextprotocol.io",
+  "name": "io.github.wattky/vortexnode-mcp",
+  "description": "Connect AI clients to verified company knowledge nodes on VortexNode.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [],
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://vortexnode.dev"
+    }
+  ]
+}
