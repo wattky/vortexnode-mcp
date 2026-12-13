@@ -1,53 +1,53 @@
 # VortexNode MCP
 
-Connect Claude, Cursor or any [Model Context Protocol](https://modelcontextprotocol.io) client to **verified AI knowledge nodes** hosted on [VortexNode](https://vortexnode.dev).
+Connect AI clients like Claude or Cursor to verified business knowledge nodes on VortexNode.
 
-No API key is required. The server is read-only and returns only nodes that their owners have published.
+No API key is needed to query public company nodes.
 
-- Endpoint: `https://vortexnode.dev/api/mcp`
-- Transport: JSON-RPC 2.0 over HTTP POST
-- Protocol version: `2024-11-05`
+- **Endpoint:** https://vortexnode.dev
+- **Transport:** JSON-RPC 2.0 over HTTP POST
+- **Protocol:** 2024-11-05
 
-## Tool
+## Available Tools
 
-### `search_verified_nodes`
+### 1. `search_verified_nodes`
+Find active company nodes by name, domain, summary, or industry focus.
+- `query` (string): Search phrase such as a brand or domain.
+- `limit` (integer, optional): Number of results to return (default 5, max 20).
 
-Search verified knowledge nodes by domain, company name, summary or focus area.
+### 2. `get_company_profile`
+Fetch owner-verified details and structured profile data for a specific node.
+- `domain` or `node_id` (string): Target company identifier.
 
-| Argument | Type | Description |
-|---|---|---|
-| `query` | string | Search terms, e.g. a domain or company name. |
-| `limit` | integer | Max nodes to return (default 5, max 20). |
+### 3. `verify_company_domain`
+Confirm whether a web domain belongs to an authenticated business entity.
+- `domain` (string): Domain name to validate.
 
-Returns `company_name`, `structured_summary` and `llms_txt_content` for each matching active node.
+### 4. `submit_request`
+Send a direct quote, inquiry, or booking request to a listed business.
+- `domain` (string): Recipient company domain.
+- `details` (object): Contact details and message payload.
 
-## Setup
+### 5. `get_request_status`
+Track the current processing state of an earlier inquiry.
+- `request_id` (string): Reference ID returned upon submission.
 
-### Cursor
+## Quick Configuration
 
-Copy [`configs/cursor.json`](configs/cursor.json) into `~/.cursor/mcp.json` (or your project's `.cursor/mcp.json`).
-
-### Claude Desktop
-
-Copy [`configs/claude-desktop.json`](configs/claude-desktop.json) into your Claude Desktop config file. It uses [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) to bridge the remote endpoint. Requires Node.js 18+.
-
-### Any client
+Add this server block to your MCP client settings:
 
 ```json
 {
   "mcpServers": {
-    "vortexnode": { "url": "https://vortexnode.dev/api/mcp" }
+    "vortexnode": {
+      "url": "https://vortexnode.dev"
+    }
   }
 }
 ```
 
-## Test from the terminal
-
-```bash
-./examples/test-call.sh "logistics"
-node examples/client.mjs "logistics"
-```
+For local Cursor or Claude Desktop config files and terminal test scripts, check the `configs/` and `examples/` directories in this repository.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The VortexNode platform itself is proprietary.
+MIT License. The underlying VortexNode web platform remains proprietary.
