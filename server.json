@@ -1,6 +1,6 @@
 {
   "$schema": "https://modelcontextprotocol.io",
-  "name": "io.github.wattky/vortexnode-mcp",
+  "name": "io.github.wattky/vortexnode-mcp/schemas/2025-12-11/server.schema.json",
   "description": "Connect AI clients to verified company knowledge nodes on VortexNode.",
   "status": "active",
   "repository": {
